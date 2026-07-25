@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Posters4Protests
 
-## Getting Started
+A community site connecting people with a protest idea to volunteer designers
+who turn it into a free, print-ready A3 poster.
 
-First, run the development server:
+## Adding posters to the live gallery
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+The home page and `/gallery` are built entirely from files in
+[`public/posters/`](public/posters). There's no admin panel or database —
+adding a poster is just adding a folder:
+
+```
+public/posters/
+  your-poster-slug/
+    meta.json
+    preview.jpg   (or .png / .svg — shown in the grid)
+    print.pdf     (optional — the actual print-ready file; falls back to the preview image if omitted)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`meta.json` fields:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```json
+{
+  "title": "Poster title",
+  "quote": "The quote or slogan on the poster",
+  "tags": ["environment", "water"],
+  "language": "English",
+  "designer": "Designer's name",
+  "credit": true,
+  "date": "2026-07-25"
+}
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `credit: false` (or omitting `designer`) hides the designer's name — useful
+  for anyone who wants to stay anonymous given the sensitivity of some causes.
+- `tags` and `language` populate the gallery's filter chips automatically.
+- `date` controls sort order (newest first) — use `YYYY-MM-DD`.
 
-## Learn More
+**To publish a new poster:** add the folder, commit, and push. Vercel rebuilds
+and the gallery picks it up automatically — that rebuild is what "syncs" the
+folder with the live site. There's no way to add a poster without a deploy in
+this first cut.
 
-To learn more about Next.js, take a look at the following resources:
+## Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Copy `.env.local.example` to `.env.local` for local development:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+cp .env.local.example .env.local
+```
 
-## Deploy on Vercel
+| Variable | Purpose |
+|---|---|
+| `RESEND_API_KEY` | From [resend.com](https://resend.com). Without it, emails are skipped and logged to the console instead of sent — useful for local dev. |
+| `RESEND_FROM_EMAIL` | Must be on a domain verified with Resend (or use the `onboarding@resend.dev` test sender). |
+| `ADMIN_EMAIL` | Where new submissions and designer applications get emailed. Defaults to `pmshah707@gmail.com`. |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+On Vercel, set these under Project Settings → Environment Variables instead
+of committing `.env.local`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## How submissions are tracked (v1)
+
+There's intentionally no database yet. Every new poster submission or
+designer application sends two emails: one to `ADMIN_EMAIL` with the full
+details, and one confirmation to the person who submitted. The admin inbox
+*is* the tracker for now — assign designers manually by replying to the
+submitter's email. A structured tracker (Airtable, a real dashboard) is a
+natural next step once volume warrants it.
+
+## Local development
+
+```bash
+npm install
+npm run dev
+```
+
+## Deploying
+
+Push this repo to GitHub and import it on [Vercel](https://vercel.com/new).
+Set the environment variables above in the Vercel project settings, then
+every push to the main branch redeploys — including any new poster folders.

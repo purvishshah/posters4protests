@@ -1,65 +1,132 @@
-import Image from "next/image";
+import Link from "next/link";
+import PosterCard from "@/components/PosterCard";
+import { getAllPosters } from "@/lib/posters";
+
+const STEPS = [
+  {
+    step: "01",
+    title: "Share your idea",
+    body: "Got a slogan, a quote, or a cause you want on a poster? Tell us in two minutes — no design skills needed.",
+  },
+  {
+    step: "02",
+    title: "A designer picks it up",
+    body: "One of our volunteer designers claims your idea and turns it into a striking A3 poster, free of charge.",
+  },
+  {
+    step: "03",
+    title: "Print it, carry it",
+    body: "You get a print-ready file by email — take it to any print shop, or your local one, and carry it to your protest.",
+  },
+];
 
 export default function Home() {
+  const posters = getAllPosters().slice(0, 8);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div>
+      <section className="border-b-2 border-black bg-[#fdfbf5] px-5 py-20 sm:py-28">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6">
+          <span className="rounded-full border-2 border-black px-3 py-1 text-xs font-bold uppercase tracking-wide">
+            By volunteers, for anyone with a cause
+          </span>
+          <h1 className="font-display max-w-3xl text-4xl leading-[1.1] sm:text-6xl">
+            Your idea.
+            <br />
+            <span className="text-[#e0342c]">Their design.</span>
+            <br />
+            A poster worth carrying.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="max-w-xl text-lg text-zinc-700">
+            Posters4Protests connects everyday people with an idea to a
+            community of non-profit designers across India. Submit a quote or
+            a cause — a designer will send you back a free, high-quality,
+            print-ready A3 poster.
           </p>
+          <div className="mt-2 flex flex-wrap gap-4">
+            <Link
+              href="/submit"
+              className="rounded-full bg-black px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#e0342c]"
+            >
+              Submit an idea
+            </Link>
+            <Link
+              href="/join"
+              className="rounded-full border-2 border-black px-6 py-3 text-sm font-bold uppercase tracking-wide text-black transition-colors hover:bg-black hover:text-white"
+            >
+              Join as designer
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="border-b-2 border-black bg-white px-5 py-16">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="font-display text-2xl sm:text-3xl">How it works</h2>
+          <div className="mt-8 grid gap-8 sm:grid-cols-3">
+            {STEPS.map((s) => (
+              <div key={s.step}>
+                <span className="font-display text-3xl text-[#e0342c]">
+                  {s.step}
+                </span>
+                <h3 className="mt-2 font-display text-lg">{s.title}</h3>
+                <p className="mt-2 text-sm text-zinc-600">{s.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
+      </section>
+
+      <section className="px-5 py-16">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="font-display text-2xl sm:text-3xl">
+              Posters from the community
+            </h2>
+            <Link
+              href="/gallery"
+              className="text-sm font-bold uppercase tracking-wide text-black hover:text-[#e0342c]"
+            >
+              View full gallery →
+            </Link>
+          </div>
+
+          {posters.length > 0 ? (
+            <div className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+              {posters.map((poster) => (
+                <PosterCard key={poster.slug} poster={poster} />
+              ))}
+            </div>
+          ) : (
+            <p className="mt-8 text-zinc-600">
+              No posters yet — add one to{" "}
+              <code className="rounded bg-zinc-100 px-1.5 py-0.5">
+                public/posters/
+              </code>{" "}
+              to see it here.
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section className="border-t-2 border-black bg-black px-5 py-16 text-[#fdfbf5]">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-4">
+          <h2 className="font-display text-2xl sm:text-3xl">
+            Have a design skill? Put it to use.
+          </h2>
+          <p className="max-w-xl text-white/70">
+            Join a growing community of designers across India donating a few
+            hours to turn ordinary people&apos;s ideas into posters worth
+            carrying.
+          </p>
+          <Link
+            href="/join"
+            className="mt-2 rounded-full bg-[#e0342c] px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-white hover:text-black"
+          >
+            Join as a designer
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }
